@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASquare Technologies - Admin & MockTest Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #961d66 0%, #fc6767 100%);
+            --secondary-gradient: linear-gradient(135deg, #ff6eb4 0%, #ff8ecd 100%);
+            --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            --background: #faf5f8;
+            --card-bg: rgba(255, 255, 255, 0.97);
+            --text-primary: #4a1e35;
+            --text-secondary: #7d3c5c;
+            --text-muted: #a76c89;
+            --border-color: #f2d9e6;
+            --shadow-sm: 0 4px 6px -1px rgba(156, 39, 176, 0.1), 0 2px 4px -1px rgba(156, 39, 176, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(156, 39, 176, 0.1), 0 10px 10px -5px rgba(156, 39, 176, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(156, 39, 176, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 260px;
+            background: var(--primary-gradient);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: white;
+        }
+
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .mode-toggle {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid var(--primary-gradient);
+            background: transparent;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .mode-toggle:hover {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Tables */
+        .data-table-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-success {
+            background: var(--success-gradient);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning-gradient);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger-gradient);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        tbody tr:hover {
+            background: rgba(236, 0, 140, 0.05);
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-active {
+            background: rgba(16, 185, 129, 0.1);
+            color: #065f46;
+        }
+
+        .status-inactive {
+            background: rgba(239, 68, 68, 0.1);
+            color: #991b1b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .edit-btn {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        .view-btn {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Forms */
+        .form-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #ec008c;
+            box-shadow: 0 0 0 3px rgba(236, 0, 140, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .option-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .option-input {
+            flex: 1;
+        }
+
+        .remove-option {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .add-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ec008c;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        /* Subject Cards */
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .subject-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .subject-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .subject-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .subject-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .subject-stats {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 24px 24px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .close {
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close:hover {
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* Test Interface */
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #f2d9e6;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--warning-gradient);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin: 0 auto 30px;
+            width: fit-content;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .timer.warning {
+            background: var(--danger-gradient);
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            padding: 18px 24px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .option:hover {
+            border-color: #ec008c;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #ec008c;
+            background: linear-gradient(135deg, rgba(236, 0, 140, 0.1) 0%, rgba(252, 103, 103, 0.1) 100%);
+            color: #ec008c;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Result Display */
+        .result-container {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            background: var(--success-gradient);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .score-total {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .result-details {
+            margin: 30px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .result-item {
+            background: rgba(236, 0, 140, 0.05);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-item h3 {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .result-item p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* User Mode Styles */
+        .user-subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .user-subject-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .user-subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .user-subject-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
+            color: white;
+            font-size: 2.5rem;
+            margin: 0 auto 20px;
+        }
+
+        .user-subject-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .user-subject-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .user-subject-stats {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Login/Register Form */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--primary-gradient);
+            padding: 20px;
+        }
+
+        .auth-form {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .auth-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-secondary);
+        }
+
+        .auth-switch a {
+            color: #ec008c;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar-header span, .menu-item span {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .user-menu {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="auth-container">
+            <div class="auth-form" id="login-form">
+                <h2 class="auth-title">Login to Your Account</h2>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="login-email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="login-password" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" id="login-btn">Login</button>
+                <div class="auth-switch">
+                    Don't have an account? <a id="switch-to-register">Register</a>
+                </div>
+            </div>
+            
+            <div class="auth-form" id="register-form" style="display: none;">
+                <h2 class="auth-title">Create an Account</h2>
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="register-name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="register-email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="register-password" placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select Course</label>
+                    <select class="form-select" id="register-course">
+                        <option value="">Select a course</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" id="register-btn">Register</button>
+                <div class="auth-switch">
+                    Already have an account? <a id="switch-to-login">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="admin-sidebar">
+        <div class="sidebar-header">
+            <div class="logo-text">ASquare Tech</div>
+            <div class="logo-subtitle">MockTest Platform</div>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-item active" data-section="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="menu-item" data-section="users">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </div>
+            <div class="menu-item" data-section="subjects">
+                <i class="fas fa-book"></i>
+                <span>Subjects</span>
+            </div>
+            <div class="menu-item" data-section="questions">
+                <i class="fas fa-question-circle"></i>
+                <span>Questions</span>
+            </div>
+            <div class="menu-item" data-section="analytics">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </div>
+            <div class="menu-item" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Sidebar -->
+    <div class="sidebar" id="user-sidebar" style="display: none;">
+        <div class="sidebar-header">
+            <div class="logo-text">ASquare Tech</div>
+            <div class="logo-subtitle">MockTest Platform</div>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-item active" data-section="user-dashboard">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="menu-item" data-section="user-tests">
+                <i class="fas fa-file-alt"></i>
+                <span>My Tests</span>
+            </div>
+            <div class="menu-item" data-section="user-results">
+                <i class="fas fa-chart-line"></i>
+                <span>Results</span>
+            </div>
+            <div class="menu-item" data-section="user-profile">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1 class="page-title" id="page-title">Dashboard</h1>
+            <div class="user-menu">
+                <button class="mode-toggle" id="mode-toggle">
+                    <i class="fas fa-user"></i> Switch to User Mode
+                </button>
+                <div class="user-avatar" id="user-avatar">A</div>
+                <div id="user-info">
+                    <div>Admin User</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">admin@asquare.com</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard Section -->
+        <section id="dashboard-section" class="content-section active">
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Users</div>
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="total-users">0</div>
+                    <div class="card-description">Registered candidates</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Tests</div>
+                        <div class="card-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="total-tests">0</div>
+                    <div class="card-description">Tests completed</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Active Subjects</div>
+                        <div class="card-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">7</div>
+                    <div class="card-description">Available courses</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Total Questions</div>
+                        <div class="card-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="total-questions">0</div>
+                    <div class="card-description">Question bank</div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h2 class="table-title">Recent Test Results</h2>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Subject</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recent-tests">
+                        <!-- Recent tests will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Users Section -->
+        <section id="users-section" class="content-section">
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h2 class="table-title">Registered Users</h2>
+                    <button class="btn btn-primary" id="add-user-btn">
+                        <i class="fas fa-plus"></i> Add User
+                    </button>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Registration Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table">
+                        <!-- Users will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Subjects Section -->
+        <section id="subjects-section" class="content-section">
+            <div class="subject-grid" id="subjects-grid">
+                <!-- Subjects will be populated here -->
+            </div>
+        </section>
+
+        <!-- Questions Section -->
+        <section id="questions-section" class="content-section">
+            <div class="form-container">
+                <h2 class="form-title">Question Management</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Subject</label>
+                    <select class="form-select" id="question-subject">
+                        <option value="">Select a subject</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Question</label>
+                    <textarea class="form-textarea" id="question-text" placeholder="Enter the question..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Options (Select correct answer)</label>
+                    <div id="options-container">
+                        <div class="option-row">
+                            <input type="radio" name="correct-option" value="0">
+                            <input type="text" class="form-input option-input" placeholder="Option 1">
+                            <button class="remove-option"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="option-row">
+                            <input type="radio" name="correct-option" value="1">
+                            <input type="text" class="form-input option-input" placeholder="Option 2">
+                            <button class="remove-option"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="add-option" id="add-option">
+                        <i class="fas fa-plus"></i> Add Option
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Explanation</label>
+                    <textarea class="form-textarea" id="explanation-text" placeholder="Enter explanation for the correct answer..."></textarea>
+                </div>
+                
+                <button class="btn btn-primary" id="save-question">
+                    <i class="fas fa-save"></i> Save Question
+                </button>
+            </div>
+
+            <!-- Questions List -->
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h2 class="table-title">Question Bank</h2>
+                    <select class="form-select" id="filter-subject" style="width: 200px;">
+                        <option value="">All Subjects</option>
+                    </select>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Question</th>
+                            <th>Subject</th>
+                            <th>Options</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="questions-table">
+                        <!-- Questions will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics-section" class="content-section">
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Average Score</div>
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">72%</div>
+                    <div class="card-description">Across all tests</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Top Subject</div>
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">Excel</div>
+                    <div class="card-description">Highest average score</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Test Completion</div>
+                        <div class="card-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">84%</div>
+                    <div class="card-description">Of started tests</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Most Difficult</div>
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value">Data Science</div>
+                    <div class="card-description">Lowest average score</div>
+                </div>
+            </div>
+
+            <div class="data-table-container">
+                <h2 class="table-title">Performance by Subject</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Tests Taken</th>
+                            <th>Average Score</th>
+                            <th>Pass Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody id="analytics-table">
+                        <!-- Analytics will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-section" class="content-section">
+            <div class="form-container">
+                <h2 class="form-title">Platform Settings</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Platform Name</label>
+                    <input type="text" class="form-input" value="ASquare MockTest Platform">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Admin Email</label>
+                    <input type="email" class="form-input" value="admin@asquare.com">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Test Duration (minutes)</label>
+                    <input type="number" class="form-input" value="30">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Passing Percentage</label>
+                    <input type="number" class="form-input" value="60">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Platform Description</label>
+                    <textarea class="form-textarea">A comprehensive mock test platform for data analytics and business intelligence professionals.</textarea>
+                </div>
+                
+                <button class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+        </section>
+
+        <!-- User Dashboard Section -->
+        <section id="user-dashboard-section" class="content-section">
+            <h2 style="margin-bottom: 20px;">Welcome, <span id="user-greeting">User</span>!</h2>
+            
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Tests Completed</div>
+                        <div class="card-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="user-tests-completed">0</div>
+                    <div class="card-description">Total tests taken</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Average Score</div>
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="user-average-score">0%</div>
+                    <div class="card-description">Across all tests</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Best Subject</div>
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="user-best-subject">-</div>
+                    <div class="card-description">Highest scoring subject</div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Time Spent</div>
+                        <div class="card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                    <div class="card-value" id="user-time-spent">0h</div>
+                    <div class="card-description">Total test time</div>
+                </div>
+            </div>
+
+            <div class="data-table-container">
+                <h2 class="table-title">Recommended Subjects</h2>
+                <div class="user-subject-grid" id="recommended-subjects">
+                    <!-- Recommended subjects will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- User Tests Section -->
+        <section id="user-tests-section" class="content-section">
+            <div class="data-table-container">
+                <h2 class="table-title">My Tests</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Score</th>
+                            <th>Time Spent</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-tests-table">
+                        <!-- User tests will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- User Results Section -->
+        <section id="user-results-section" class="content-section">
+            <div class="data-table-container">
+                <h2 class="table-title">Test Results</h2>
+                
+                <div class="result-container">
+                    <div class="score-circle">
+                        <div class="score-value" id="result-score">0%</div>
+                        <div class="score-total">Overall Score</div>
+                    </div>
+                    
+                    <div class="result-details">
+                        <div class="result-item">
+                            <h3>Tests Taken</h3>
+                            <p id="result-tests-taken">0</p>
+                        </div>
+                        <div class="result-item">
+                            <h3>Average Score</h3>
+                            <p id="result-average-score">0%</p>
+                        </div>
+                        <div class="result-item">
+                            <h3>Best Subject</h3>
+                            <p id="result-best-subject">-</p>
+                        </div>
+                        <div class="result-item">
+                            <h3>Improvement</h3>
+                            <p id="result-improvement">0%</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="margin: 30px 0 20px;">Subject-wise Performance</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Tests Taken</th>
+                            <th>Average Score</th>
+                            <th>Best Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-results-table">
+                        <!-- User results will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- User Profile Section -->
+        <section id="user-profile-section" class="content-section">
+            <div class="form-container">
+                <h2 class="form-title">My Profile</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="profile-name" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="profile-email" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Course</label>
+                    <select class="form-select" id="profile-course">
+                        <option value="">Select a course</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">New Password</label>
+                    <input type="password" class="form-input" id="profile-password" placeholder="Enter new password">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-input" id="profile-confirm-password" placeholder="Confirm new password">
+                </div>
+                
+                <button class="btn btn-primary" id="save-profile">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </section>
+
+        <!-- Test Interface Section -->
+        <section id="test-interface-section" class="content-section">
+            <div class="test-container">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Question <span id="current-question">1</span> of <span id="total-questions-count">10</span></span>
+                        <span id="subject-name">Subject</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <div class="timer" id="test-timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="time-remaining">30:00</span>
+                </div>
+                
+                <div class="question-text" id="question-display">
+                    <!-- Question will be displayed here -->
+                </div>
+                
+                <div class="options-container" id="options-display">
+                    <!-- Options will be displayed here -->
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" id="prev-question">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="btn btn-primary" id="next-question">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-danger" id="finish-test" style="display: none;">
+                        <i class="fas fa-flag"></i> Finish Test
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Test Result Section -->
+        <section id="test-result-section" class="content-section">
+            <div class="result-container">
+                <div class="score-circle">
+                    <div class="score-value" id="test-score">0</div>
+                    <div class="score-total">out of <span id="test-total">10</span></div>
+                </div>
+                
+                <h2 id="test-result-title">Test Completed!</h2>
+                <p id="test-result-message" style="color: var(--text-secondary); margin-bottom: 30px;">
+                    You have successfully completed the test.
+                </p>
+                
+                <div class="result-details">
+                    <div class="result-item">
+                        <h3>Correct Answers</h3>
+                        <p id="correct-answers">0</p>
+                    </div>
+                    <div class="result-item">
+                        <h3>Wrong Answers</h3>
+                        <p id="wrong-answers">0</p>
+                    </div>
+                    <div class="result-item">
+                        <h3>Time Spent</h3>
+                        <p id="time-spent">0:00</p>
+                    </div>
+                    <div class="result-item">
+                        <h3>Percentage</h3>
+                        <p id="percentage-score">0%</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button class="btn btn-primary" id="review-test">
+                        <i class="fas fa-list"></i> Review Answers
+                    </button>
+                    <button class="btn btn-secondary" id="new-test">
+                        <i class="fas fa-plus"></i> Take Another Test
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Data structures
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let questions = JSON.parse(localStorage.getItem('questions')) || [];
+        let testResults = JSON.parse(localStorage.getItem('testResults')) || [];
+        let currentUser = null;
+        let isAdminMode = true;
+        let currentTest = null;
+        let testTimer = null;
+        let timeRemaining = 1800; // 30 minutes in seconds
+
+        // Subjects data
+        const subjects = [
+            {
+                id: 1,
+                name: "Business Intelligence",
+                description: "Master business intelligence, KPI analysis, and data-driven strategic decision making for modern enterprises",
+                icon: "fas fa-chart-line",
+                questions: []
+            },
+            {
+                id: 2,
+                name: "Data Analytics",
+                description: "Excel in statistical analysis, data visualization, and insights generation from complex datasets",
+                icon: "fas fa-chart-bar",
+                questions: []
+            },
+            {
+                id: 3,
+                name: "Data Science",
+                description: "Advance your skills in machine learning, predictive modeling, and algorithmic problem solving",
+                icon: "fas fa-brain",
+                questions: []
+            },
+            {
+                id: 4,
+                name: "Generative AI",
+                description: "Explore cutting-edge AI technologies, neural networks, and next-generation content generation",
+                icon: "fas fa-robot",
+                questions: []
+            },
+            {
+                id: 5,
+                name: "Tableau",
+                description: "Master data visualization, interactive dashboards, and business intelligence reporting with Tableau",
+                icon: "fas fa-chart-pie",
+                questions: []
+            },
+            {
+                id: 6,
+                name: "SQL",
+                description: "Excel in database querying, data manipulation, and relational database management systems",
+                icon: "fas fa-database",
+                questions: []
+            },
+            {
+                id: 7,
+                name: "Excel",
+                description: "Master spreadsheet analysis, advanced formulas, pivot tables, and data visualization in Excel",
+                icon: "fas fa-table",
+                questions: []
+            }
+        ];
+
+        // Initialize the application
+        function initApp() {
+            // Check if we have admin user, if not create one
+            if (users.length === 0) {
+                users.push({
+                    id: 1,
+                    name: "Admin User",
+                    email: "admin@asquare.com",
+                    password: "admin123",
+                    course: "Administrator",
+                    isAdmin: true,
+                    registrationDate: new Date().toISOString().split('T')[0],
+                    status: "Active"
+                });
+                saveUsers();
+            }
+
+            // Check if we have questions, if not create sample ones
+            if (questions.length === 0) {
+                createSampleQuestions();
+            }
+
+            // Populate subject dropdowns
+            populateSubjectDropdowns();
+
+            // Load dashboard data
+            loadDashboardData();
+
+            // Load users table
+            loadUsersTable();
+
+            // Load subjects grid
+            loadSubjectsGrid();
+
+            // Load questions table
+            loadQuestionsTable();
+
+            // Set up event listeners
+            setupEventListeners();
+
+            // Check if user is logged in
+            const loggedInUser = localStorage.getItem('currentUser');
+            if (loggedInUser) {
+                currentUser = JSON.parse(loggedInUser);
+                updateUserInterface();
+            } else {
+                // Show authentication modal if no user is logged in
+                document.getElementById('auth-modal').style.display = 'block';
+            }
+        }
+
+        // Create sample questions
+        function createSampleQuestions() {
+            const sampleQuestions = [
+                {
+                    id: 1,
+                    subjectId: 1,
+                    question: "What is a key performance indicator (KPI)?",
+                    options: [
+                        "A metric used to measure factors crucial to the success of an organization",
+                        "A type of business intelligence software",
+                        "A data visualization technique",
+                        "A statistical analysis method"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Key performance indicators (KPIs) are measurable values that demonstrate how effectively a company is achieving key business objectives."
+                },
+                {
+                    id: 2,
+                    subjectId: 1,
+                    question: "Which of the following is NOT a common BI tool?",
+                    options: [
+                        "Tableau",
+                        "Power BI",
+                        "QlikView",
+                        "Python"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "Python is a programming language, not a dedicated BI tool, though it can be used for data analysis."
+                },
+                {
+                    id: 3,
+                    subjectId: 2,
+                    question: "What is the purpose of data cleaning in analytics?",
+                    options: [
+                        "To remove sensitive information",
+                        "To improve data quality and accuracy",
+                        "To reduce data storage costs",
+                        "To make data more visually appealing"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "Data cleaning improves data quality by removing errors, inconsistencies, and inaccuracies."
+                },
+                {
+                    id: 4,
+                    subjectId: 2,
+                    question: "Which statistical measure represents the middle value in a dataset?",
+                    options: [
+                        "Mean",
+                        "Median",
+                        "Mode",
+                        "Range"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "The median is the middle value when a data set is ordered from least to greatest."
+                },
+                {
+                    id: 5,
+                    subjectId: 3,
+                    question: "What is the primary goal of machine learning?",
+                    options: [
+                        "To create algorithms that can learn from data",
+                        "To build faster computers",
+                        "To visualize complex datasets",
+                        "To store large amounts of data"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Machine learning focuses on developing algorithms that can learn from and make predictions on data."
+                },
+                {
+                    id: 6,
+                    subjectId: 3,
+                    question: "Which algorithm is commonly used for classification problems?",
+                    options: [
+                        "Linear Regression",
+                        "K-Means Clustering",
+                        "Decision Trees",
+                        "Principal Component Analysis"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "Decision Trees are commonly used for classification problems as they can split data into categories based on features."
+                },
+                {
+                    id: 7,
+                    subjectId: 4,
+                    question: "What is a Generative Adversarial Network (GAN)?",
+                    options: [
+                        "A neural network architecture that generates new data",
+                        "A database management system",
+                        "A data visualization technique",
+                        "A statistical analysis method"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "GANs are a class of machine learning frameworks where two neural networks contest with each other to generate new data."
+                },
+                {
+                    id: 8,
+                    subjectId: 4,
+                    question: "Which of the following is a popular generative AI model?",
+                    options: [
+                        "GPT-3",
+                        "ResNet",
+                        "YOLO",
+                        "BERT"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "GPT-3 (Generative Pre-trained Transformer 3) is a popular generative AI model developed by OpenAI."
+                },
+                {
+                    id: 9,
+                    subjectId: 5,
+                    question: "What is the primary use of Tableau?",
+                    options: [
+                        "Data visualization and business intelligence",
+                        "Database management",
+                        "Statistical analysis",
+                        "Machine learning"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Tableau is primarily used for data visualization and business intelligence purposes."
+                },
+                {
+                    id: 10,
+                    subjectId: 5,
+                    question: "Which type of chart is best for showing trends over time?",
+                    options: [
+                        "Pie chart",
+                        "Line chart",
+                        "Scatter plot",
+                        "Bar chart"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "Line charts are ideal for showing trends over time as they clearly display data points connected by lines."
+                },
+                {
+                    id: 11,
+                    subjectId: 6,
+                    question: "What does SQL stand for?",
+                    options: [
+                        "Structured Query Language",
+                        "Simple Question Language",
+                        "Statistical Quantitative Logic",
+                        "System Query Logic"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "SQL stands for Structured Query Language, used for managing and querying relational databases."
+                },
+                {
+                    id: 12,
+                    subjectId: 6,
+                    question: "Which SQL clause is used to filter records?",
+                    options: [
+                        "GROUP BY",
+                        "ORDER BY",
+                        "WHERE",
+                        "SELECT"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "The WHERE clause is used to filter records based on specified conditions."
+                },
+                {
+                    id: 13,
+                    subjectId: 7,
+                    question: "What is the purpose of a PivotTable in Excel?",
+                    options: [
+                        "To create charts",
+                        "To summarize and analyze data",
+                        "To perform mathematical calculations",
+                        "To format cells"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "PivotTables are used to summarize, analyze, explore, and present summary data from larger datasets."
+                },
+                {
+                    id: 14,
+                    subjectId: 7,
+                    question: "Which Excel function is used to look up values in a table?",
+                    options: [
+                        "SUMIF",
+                        "VLOOKUP",
+                        "COUNT",
+                        "IF"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "VLOOKUP is used to look up and retrieve data from a specific column in a table."
+                }
+            ];
+
+            questions = sampleQuestions;
+            saveQuestions();
+        }
+
+        // Populate subject dropdowns
+        function populateSubjectDropdowns() {
+            const questionSubject = document.getElementById('question-subject');
+            const filterSubject = document.getElementById('filter-subject');
+            const registerCourse = document.getElementById('register-course');
+            const profileCourse = document.getElementById('profile-course');
+
+            // Clear existing options
+            questionSubject.innerHTML = '<option value="">Select a subject</option>';
+            filterSubject.innerHTML = '<option value="">All Subjects</option>';
+            registerCourse.innerHTML = '<option value="">Select a course</option>';
+            profileCourse.innerHTML = '<option value="">Select a course</option>';
+
+            // Add subjects to dropdowns
+            subjects.forEach(subject => {
+                questionSubject.innerHTML += `<option value="${subject.id}">${subject.name}</option>`;
+                filterSubject.innerHTML += `<option value="${subject.id}">${subject.name}</option>`;
+                registerCourse.innerHTML += `<option value="${subject.name}">${subject.name}</option>`;
+                profileCourse.innerHTML += `<option value="${subject.name}">${subject.name}</option>`;
+            });
+        }
+
+        // Load dashboard data
+        function loadDashboardData() {
+            document.getElementById('total-users').textContent = users.filter(u => !u.isAdmin).length;
+            document.getElementById('total-tests').textContent = testResults.length;
+            document.getElementById('total-questions').textContent = questions.length;
+
+            // Load recent tests
+            const recentTests = document.getElementById('recent-tests');
+            recentTests.innerHTML = '';
+
+            const recentResults = testResults.slice(-5).reverse();
+            recentResults.forEach(result => {
+                const user = users.find(u => u.id === result.userId);
+                const subject = subjects.find(s => s.id === result.subjectId);
+                
+                if (user && subject) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.name}</td>
+                        <td>${subject.name}</td>
+                        <td>${result.score}/${result.totalQuestions}</td>
+                        <td>${result.date}</td>
+                        <td><span class="status ${result.score/result.totalQuestions >= 0.6 ? 'status-active' : 'status-inactive'}">${result.score/result.totalQuestions >= 0.6 ? 'Passed' : 'Failed'}</span></td>
+                    `;
+                    recentTests.appendChild(row);
+                }
+            });
+
+            if (recentTests.innerHTML === '') {
+                recentTests.innerHTML = '<tr><td colspan="5" style="text-align: center;">No tests taken yet</td></tr>';
+            }
+        }
+
+        // Load users table
+        function loadUsersTable() {
+            const usersTable = document.getElementById('users-table');
+            usersTable.innerHTML = '';
+
+            users.filter(user => !user.isAdmin).forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.course}</td>
+                    <td>${user.registrationDate}</td>
+                    <td><span class="status status-active">${user.status || 'Active'}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn edit-btn" data-id="${user.id}"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn delete-btn" data-id="${user.id}"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                usersTable.appendChild(row);
+            });
+
+            if (usersTable.innerHTML === '') {
+                usersTable.innerHTML = '<tr><td colspan="6" style="text-align: center;">No users registered yet</td></tr>';
+            }
+        }
+
+        // Load subjects grid
+        function loadSubjectsGrid() {
+            const subjectsGrid = document.getElementById('subjects-grid');
+            subjectsGrid.innerHTML = '';
+
+            subjects.forEach(subject => {
+                const subjectQuestions = questions.filter(q => q.subjectId === subject.id);
+                const subjectTests = testResults.filter(t => t.subjectId === subject.id);
+                
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.innerHTML = `
+                    <div class="subject-icon">
+                        <i class="${subject.icon}"></i>
+                    </div>
+                    <h3 class="subject-name">${subject.name}</h3>
+                    <p class="subject-description">${subject.description}</p>
+                    <div class="subject-stats">
+                        <span>${subjectQuestions.length} Questions</span>
+                        <span>${subjectTests.length} Tests Taken</span>
+                    </div>
+                `;
+                subjectsGrid.appendChild(card);
+            });
+        }
+
+        // Load questions table
+        function loadQuestionsTable() {
+            const questionsTable = document.getElementById('questions-table');
+            questionsTable.innerHTML = '';
+
+            const filterSubject = document.getElementById('filter-subject').value;
+            let filteredQuestions = questions;
+
+            if (filterSubject) {
+                filteredQuestions = questions.filter(q => q.subjectId == filterSubject);
+            }
+
+            filteredQuestions.forEach(question => {
+                const subject = subjects.find(s => s.id === question.subjectId);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${question.question}</td>
+                    <td>${subject ? subject.name : 'Unknown'}</td>
+                    <td>${question.options.length} Options</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn edit-btn" data-id="${question.id}"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn delete-btn" data-id="${question.id}"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+                questionsTable.appendChild(row);
+            });
+
+            if (questionsTable.innerHTML === '') {
+                questionsTable.innerHTML = '<tr><td colspan="4" style="text-align: center;">No questions added yet</td></tr>';
+            }
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Sidebar navigation
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const section = this.getAttribute('data-section');
+                    showSection(section);
+                    
+                    // Update active menu item
+                    document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Mode toggle
+            document.getElementById('mode-toggle').addEventListener('click', toggleMode);
+
+            // Add option button
+            document.getElementById('add-option').addEventListener('click', addOption);
+
+            // Remove option buttons
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-option')) {
+                    if (document.querySelectorAll('.option-row').length > 2) {
+                        e.target.closest('.option-row').remove();
+                    } else {
+                        alert('A question must have at least two options.');
+                    }
+                }
+            });
+
+            // Save question
+            document.getElementById('save-question').addEventListener('click', saveQuestion);
+
+            // Filter questions by subject
+            document.getElementById('filter-subject').addEventListener('change', loadQuestionsTable);
+
+            // Login and register forms
+            document.getElementById('switch-to-register').addEventListener('click', function() {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('register-form').style.display = 'block';
+            });
+
+            document.getElementById('switch-to-login').addEventListener('click', function() {
+                document.getElementById('register-form').style.display = 'none';
+                document.getElementById('login-form').style.display = 'block';
+            });
+
+            document.getElementById('login-btn').addEventListener('click', login);
+            document.getElementById('register-btn').addEventListener('click', register);
+
+            // User subject selection
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.user-subject-card')) {
+                    const subjectId = e.target.closest('.user-subject-card').getAttribute('data-id');
+                    startTest(parseInt(subjectId));
+                }
+            });
+
+            // Test navigation
+            document.getElementById('next-question').addEventListener('click', nextQuestion);
+            document.getElementById('prev-question').addEventListener('click', prevQuestion);
+            document.getElementById('finish-test').addEventListener('click', finishTest);
+
+            // Test results
+            document.getElementById('review-test').addEventListener('click', function() {
+                // Implementation for review would go here
+                alert('Review functionality would be implemented here.');
+            });
+
+            document.getElementById('new-test').addEventListener('click', function() {
+                showSection('user-dashboard');
+            });
+        }
+
+        // Show section
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show the requested section
+            document.getElementById(sectionId + '-section').classList.add('active');
+
+            // Update page title
+            document.getElementById('page-title').textContent = sectionId.charAt(0).toUpperCase() + sectionId.slice(1).replace('-', ' ');
+        }
+
+        // Toggle between admin and user mode
+        function toggleMode() {
+            if (currentUser && currentUser.isAdmin) {
+                isAdminMode = !isAdminMode;
+                
+                if (isAdminMode) {
+                    document.getElementById('admin-sidebar').style.display = 'block';
+                    document.getElementById('user-sidebar').style.display = 'none';
+                    document.getElementById('mode-toggle').innerHTML = '<i class="fas fa-user"></i> Switch to User Mode';
+                    showSection('dashboard');
+                } else {
+                    document.getElementById('admin-sidebar').style.display = 'none';
+                    document.getElementById('user-sidebar').style.display = 'block';
+                    document.getElementById('mode-toggle').innerHTML = '<i class="fas fa-cog"></i> Switch to Admin Mode';
+                    showSection('user-dashboard');
+                    loadUserDashboard();
+                }
+            } else {
+                alert('You need to be an admin to switch modes.');
+            }
+        }
+
+        // Add option to question form
+        function addOption() {
+            const optionsContainer = document.getElementById('options-container');
+            const optionCount = optionsContainer.children.length;
+            
+            const optionRow = document.createElement('div');
+            optionRow.className = 'option-row';
+            optionRow.innerHTML = `
+                <input type="radio" name="correct-option" value="${optionCount}">
+                <input type="text" class="form-input option-input" placeholder="Option ${optionCount + 1}">
+                <button class="remove-option"><i class="fas fa-times"></i></button>
+            `;
+            
+            optionsContainer.appendChild(optionRow);
+        }
+
+        // Save question
+        function saveQuestion() {
+            const subjectId = document.getElementById('question-subject').value;
+            const questionText = document.getElementById('question-text').value;
+            const explanation = document.getElementById('explanation-text').value;
+            
+            // Get options
+            const options = [];
+            const optionInputs = document.querySelectorAll('.option-input');
+            optionInputs.forEach(input => {
+                if (input.value.trim() !== '') {
+                    options.push(input.value.trim());
+                }
+            });
+            
+            // Get correct answer
+            let correctAnswer = -1;
+            document.querySelectorAll('input[name="correct-option"]').forEach((radio, index) => {
+                if (radio.checked) {
+                    correctAnswer = index;
+                }
+            });
+            
+            // Validate inputs
+            if (!subjectId || !questionText || options.length < 2 || correctAnswer === -1) {
+                alert('Please fill all fields and add at least two options with a correct answer selected.');
+                return;
+            }
+            
+            // Create question object
+            const newQuestion = {
+                id: questions.length > 0 ? Math.max(...questions.map(q => q.id)) + 1 : 1,
+                subjectId: parseInt(subjectId),
+                question: questionText,
+                options: options,
+                correctAnswer: correctAnswer,
+                explanation: explanation
+            };
+            
+            // Add to questions array
+            questions.push(newQuestion);
+            saveQuestions();
+            
+            // Reset form
+            document.getElementById('question-text').value = '';
+            document.getElementById('explanation-text').value = '';
+            document.getElementById('options-container').innerHTML = `
+                <div class="option-row">
+                    <input type="radio" name="correct-option" value="0">
+                    <input type="text" class="form-input option-input" placeholder="Option 1">
+                    <button class="remove-option"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="option-row">
+                    <input type="radio" name="correct-option" value="1">
+                    <input type="text" class="form-input option-input" placeholder="Option 2">
+                    <button class="remove-option"><i class="fas fa-times"></i></button>
+                </div>
+            `;
+            
+            // Reload questions table
+            loadQuestionsTable();
+            
+            alert('Question saved successfully!');
+        }
+
+        // Login function
+        function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                document.getElementById('auth-modal').style.display = 'none';
+                updateUserInterface();
+            } else {
+                alert('Invalid email or password.');
+            }
+        }
+
+        // Register function
+        function register() {
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const course = document.getElementById('register-course').value;
+            
+            if (!name || !email || !password || !course) {
+                alert('Please fill all fields.');
+                return;
+            }
+            
+            // Check if email already exists
+            if (users.some(u => u.email === email)) {
+                alert('Email already registered.');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 2, // Start from 2 since admin is 1
+                name: name,
+                email: email,
+                password: password,
+                course: course,
+                isAdmin: false,
+                registrationDate: new Date().toISOString().split('T')[0],
+                status: 'Active'
+            };
+            
+            users.push(newUser);
+            saveUsers();
+            
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            document.getElementById('auth-modal').style.display = 'none';
+            updateUserInterface();
+            
+            alert('Registration successful!');
+        }
+
+        // Update user interface based on current user
+        function updateUserInterface() {
+            if (currentUser) {
+                document.getElementById('user-avatar').textContent = currentUser.name.charAt(0);
+                document.getElementById('user-info').innerHTML = `
+                    <div>${currentUser.name}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">${currentUser.email}</div>
+                `;
+                
+                if (currentUser.isAdmin) {
+                    document.getElementById('mode-toggle').style.display = 'block';
+                } else {
+                    document.getElementById('mode-toggle').style.display = 'none';
+                    isAdminMode = false;
+                    document.getElementById('admin-sidebar').style.display = 'none';
+                    document.getElementById('user-sidebar').style.display = 'block';
+                    showSection('user-dashboard');
+                    loadUserDashboard();
+                }
+            }
+        }
+
+        // Load user dashboard
+        function loadUserDashboard() {
+            if (!currentUser) return;
+            
+            const userTests = testResults.filter(t => t.userId === currentUser.id);
+            const testsCompleted = userTests.length;
+            
+            // Calculate average score
+            let totalScore = 0;
+            userTests.forEach(test => {
+                totalScore += (test.score / test.totalQuestions) * 100;
+            });
+            const averageScore = testsCompleted > 0 ? (totalScore / testsCompleted).toFixed(1) : 0;
+            
+            // Find best subject
+            let bestSubject = '-';
+            if (testsCompleted > 0) {
+                const subjectScores = {};
+                userTests.forEach(test => {
+                    if (!subjectScores[test.subjectId]) {
+                        subjectScores[test.subjectId] = [];
+                    }
+                    subjectScores[test.subjectId].push((test.score / test.totalQuestions) * 100);
+                });
+                
+                let highestAvg = 0;
+                for (const subjectId in subjectScores) {
+                    const avg = subjectScores[subjectId].reduce((a, b) => a + b, 0) / subjectScores[subjectId].length;
+                    if (avg > highestAvg) {
+                        highestAvg = avg;
+                        bestSubject = subjects.find(s => s.id == subjectId).name;
+                    }
+                }
+            }
+            
+            // Calculate total time spent
+            let totalTime = 0;
+            userTests.forEach(test => {
+                totalTime += test.timeSpent || 0;
+            });
+            const timeSpentHours = (totalTime / 3600).toFixed(1);
+            
+            // Update dashboard cards
+            document.getElementById('user-tests-completed').textContent = testsCompleted;
+            document.getElementById('user-average-score').textContent = `${averageScore}%`;
+            document.getElementById('user-best-subject').textContent = bestSubject;
+            document.getElementById('user-time-spent').textContent = `${timeSpentHours}h`;
+            document.getElementById('user-greeting').textContent = currentUser.name;
+            
+            // Load recommended subjects
+            loadRecommendedSubjects();
+            
+            // Load user tests
+            loadUserTests();
+            
+            // Load user results
+            loadUserResults();
+        }
+
+        // Load recommended subjects
+        function loadRecommendedSubjects() {
+            const recommendedSubjects = document.getElementById('recommended-subjects');
+            recommendedSubjects.innerHTML = '';
+            
+            // For simplicity, recommend all subjects
+            subjects.forEach(subject => {
+                const subjectTests = testResults.filter(t => t.userId === currentUser.id && t.subjectId === subject.id);
+                const bestScore = subjectTests.length > 0 ? Math.max(...subjectTests.map(t => (t.score / t.totalQuestions) * 100)) : 0;
+                
+                const card = document.createElement('div');
+                card.className = 'user-subject-card';
+                card.setAttribute('data-id', subject.id);
+                card.innerHTML = `
+                    <div class="user-subject-icon">
+                        <i class="${subject.icon}"></i>
+                    </div>
+                    <h3 class="user-subject-name">${subject.name}</h3>
+                    <p class="user-subject-description">${subject.description}</p>
+                    <div class="user-subject-stats">
+                        <span>${questions.filter(q => q.subjectId === subject.id).length} Questions</span>
+                        <span>Best Score: ${bestScore}%</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Start Test</button>
+                `;
+                recommendedSubjects.appendChild(card);
+            });
+        }
+
+        // Load user tests
+        function loadUserTests() {
+            const userTestsTable = document.getElementById('user-tests-table');
+            userTestsTable.innerHTML = '';
+            
+            const userTests = testResults.filter(t => t.userId === currentUser.id).reverse();
+            
+            userTests.forEach(test => {
+                const subject = subjects.find(s => s.id === test.subjectId);
+                const timeSpentMinutes = Math.floor((test.timeSpent || 0) / 60);
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${subject ? subject.name : 'Unknown'}</td>
+                    <td>${test.date}</td>
+                    <td>${test.score}/${test.totalQuestions} (${Math.round((test.score/test.totalQuestions) * 100)}%)</td>
+                    <td>${timeSpentMinutes} min</td>
+                    <td><span class="status ${test.score/test.totalQuestions >= 0.6 ? 'status-active' : 'status-inactive'}">${test.score/test.totalQuestions >= 0.6 ? 'Passed' : 'Failed'}</span></td>
+                    <td>
+                        <button class="action-btn view-btn" data-id="${test.id}"><i class="fas fa-eye"></i></button>
+                    </td>
+                `;
+                userTestsTable.appendChild(row);
+            });
+            
+            if (userTestsTable.innerHTML === '') {
+                userTestsTable.innerHTML = '<tr><td colspan="6" style="text-align: center;">No tests taken yet</td></tr>';
+            }
+        }
+
+        // Load user results
+        function loadUserResults() {
+            const userTests = testResults.filter(t => t.userId === currentUser.id);
+            const testsTaken = userTests.length;
+            
+            // Calculate average score
+            let totalScore = 0;
+            userTests.forEach(test => {
+                totalScore += (test.score / test.totalQuestions) * 100;
+            });
+            const averageScore = testsTaken > 0 ? (totalScore / testsTaken).toFixed(1) : 0;
+            
+            // Find best subject
+            let bestSubject = '-';
+            if (testsTaken > 0) {
+                const subjectScores = {};
+                userTests.forEach(test => {
+                    if (!subjectScores[test.subjectId]) {
+                        subjectScores[test.subjectId] = [];
+                    }
+                    subjectScores[test.subjectId].push((test.score / test.totalQuestions) * 100);
+                });
+                
+                let highestAvg = 0;
+                for (const subjectId in subjectScores) {
+                    const avg = subjectScores[subjectId].reduce((a, b) => a + b, 0) / subjectScores[subjectId].length;
+                    if (avg > highestAvg) {
+                        highestAvg = avg;
+                        bestSubject = subjects.find(s => s.id == subjectId).name;
+                    }
+                }
+            }
+            
+            // Calculate improvement (simple implementation)
+            const improvement = testsTaken > 1 ? ((userTests[userTests.length-1].score / userTests[userTests.length-1].totalQuestions) * 100 - (userTests[0].score / userTests[0].totalQuestions) * 100).toFixed(1) : 0;
+            
+            // Update result summary
+            document.getElementById('result-score').textContent = `${averageScore}%`;
+            document.getElementById('result-tests-taken').textContent = testsTaken;
+            document.getElementById('result-average-score').textContent = `${averageScore}%`;
+            document.getElementById('result-best-subject').textContent = bestSubject;
+            document.getElementById('result-improvement').textContent = `${improvement}%`;
+            
+            // Load subject-wise performance
+            const userResultsTable = document.getElementById('user-results-table');
+            userResultsTable.innerHTML = '';
+            
+            const subjectPerformance = {};
+            userTests.forEach(test => {
+                if (!subjectPerformance[test.subjectId]) {
+                    subjectPerformance[test.subjectId] = {
+                        tests: 0,
+                        totalScore: 0,
+                        bestScore: 0
+                    };
+                }
+                
+                const scorePercent = (test.score / test.totalQuestions) * 100;
+                subjectPerformance[test.subjectId].tests++;
+                subjectPerformance[test.subjectId].totalScore += scorePercent;
+                if (scorePercent > subjectPerformance[test.subjectId].bestScore) {
+                    subjectPerformance[test.subjectId].bestScore = scorePercent;
+                }
+            });
+            
+            for (const subjectId in subjectPerformance) {
+                const subject = subjects.find(s => s.id == subjectId);
+                const performance = subjectPerformance[subjectId];
+                const avgScore = (performance.totalScore / performance.tests).toFixed(1);
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${subject ? subject.name : 'Unknown'}</td>
+                    <td>${performance.tests}</td>
+                    <td>${avgScore}%</td>
+                    <td>${performance.bestScore.toFixed(1)}%</td>
+                `;
+                userResultsTable.appendChild(row);
+            }
+            
+            if (userResultsTable.innerHTML === '') {
+                userResultsTable.innerHTML = '<tr><td colspan="4" style="text-align: center;">No test results yet</td></tr>';
+            }
+        }
+
+        // Start test
+        function startTest(subjectId) {
+            const subjectQuestions = questions.filter(q => q.subjectId === subjectId);
+            
+            if (subjectQuestions.length === 0) {
+                alert('No questions available for this subject yet.');
+                return;
+            }
+            
+            // Shuffle questions for random order
+            const shuffledQuestions = [...subjectQuestions].sort(() => Math.random() - 0.5);
+            
+            // Create test object
+            currentTest = {
+                subjectId: subjectId,
+                questions: shuffledQuestions,
+                currentQuestionIndex: 0,
+                userAnswers: new Array(shuffledQuestions.length).fill(null),
+                startTime: Date.now()
+            };
+            
+            // Reset timer
+            timeRemaining = 1800; // 30 minutes
+            updateTimerDisplay();
+            
+            // Start timer
+            if (testTimer) clearInterval(testTimer);
+            testTimer = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(testTimer);
+                    finishTest();
+                }
+            }, 1000);
+            
+            // Show test interface
+            showSection('test-interface');
+            displayQuestion();
+        }
+
+        // Display current question
+        function displayQuestion() {
+            if (!currentTest) return;
+            
+            const question = currentTest.questions[currentTest.currentQuestionIndex];
+            document.getElementById('current-question').textContent = currentTest.currentQuestionIndex + 1;
+            document.getElementById('total-questions-count').textContent = currentTest.questions.length;
+            document.getElementById('subject-name').textContent = subjects.find(s => s.id === currentTest.subjectId).name;
+            
+            // Update progress bar
+            const progressPercent = ((currentTest.currentQuestionIndex + 1) / currentTest.questions.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+            
+            // Display question
+            document.getElementById('question-display').textContent = question.question;
+            
+            // Display options
+            const optionsContainer = document.getElementById('options-display');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (currentTest.userAnswers[currentTest.currentQuestionIndex] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Update navigation buttons
+            document.getElementById('prev-question').style.display = currentTest.currentQuestionIndex > 0 ? 'block' : 'none';
+            document.getElementById('next-question').style.display = currentTest.currentQuestionIndex < currentTest.questions.length - 1 ? 'block' : 'none';
+            document.getElementById('finish-test').style.display = currentTest.currentQuestionIndex === currentTest.questions.length - 1 ? 'block' : 'none';
+        }
+
+        // Select option
+        function selectOption(optionIndex) {
+            if (!currentTest) return;
+            
+            currentTest.userAnswers[currentTest.currentQuestionIndex] = optionIndex;
+            
+            // Update UI to show selected option
+            document.querySelectorAll('.option').forEach((option, index) => {
+                if (index === optionIndex) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (!currentTest) return;
+            
+            if (currentTest.currentQuestionIndex < currentTest.questions.length - 1) {
+                currentTest.currentQuestionIndex++;
+                displayQuestion();
+            }
+        }
+
+        // Previous question
+        function prevQuestion() {
+            if (!currentTest) return;
+            
+            if (currentTest.currentQuestionIndex > 0) {
+                currentTest.currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        // Finish test
+        function finishTest() {
+            if (!currentTest) return;
+            
+            // Stop timer
+            if (testTimer) clearInterval(testTimer);
+            
+            // Calculate score
+            let score = 0;
+            currentTest.questions.forEach((question, index) => {
+                if (currentTest.userAnswers[index] === question.correctAnswer) {
+                    score++;
+                }
+            });
+            
+            // Calculate time spent
+            const timeSpent = Date.now() - currentTest.startTime;
+            
+            // Create test result
+            const testResult = {
+                id: testResults.length > 0 ? Math.max(...testResults.map(t => t.id)) + 1 : 1,
+                userId: currentUser.id,
+                subjectId: currentTest.subjectId,
+                score: score,
+                totalQuestions: currentTest.questions.length,
+                date: new Date().toISOString().split('T')[0],
+                timeSpent: Math.floor(timeSpent / 1000)
+            };
+            
+            // Save test result
+            testResults.push(testResult);
+            saveTestResults();
+            
+            // Display results
+            document.getElementById('test-score').textContent = score;
+            document.getElementById('test-total').textContent = currentTest.questions.length;
+            document.getElementById('correct-answers').textContent = score;
+            document.getElementById('wrong-answers').textContent = currentTest.questions.length - score;
+            
+            const minutes = Math.floor(timeSpent / 60000);
+            const seconds = Math.floor((timeSpent % 60000) / 1000);
+            document.getElementById('time-spent').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            const percentage = (score / currentTest.questions.length * 100).toFixed(1);
+            document.getElementById('percentage-score').textContent = `${percentage}%`;
+            
+            if (percentage >= 60) {
+                document.getElementById('test-result-title').textContent = 'Congratulations! You Passed!';
+                document.getElementById('test-result-message').textContent = 'You have successfully passed the test.';
+            } else {
+                document.getElementById('test-result-title').textContent = 'Test Completed';
+                document.getElementById('test-result-message').textContent = 'You did not pass this time. Try again!';
+            }
+            
+            // Show result section
+            showSection('test-result');
+            
+            // Reset current test
+            currentTest = null;
+        }
+
+        // Update timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('time-remaining').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Add warning class when time is running out
+            if (timeRemaining < 300) { // 5 minutes
+                document.getElementById('test-timer').classList.add('warning');
+            } else {
+                document.getElementById('test-timer').classList.remove('warning');
+            }
+        }
+
+        // Save functions
+        function saveUsers() {
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        function saveQuestions() {
+            localStorage.setItem('questions', JSON.stringify(questions));
+        }
+
+        function saveTestResults() {
+            localStorage.setItem('testResults', JSON.stringify(testResults));
+        }
+
+        // Initialize the application when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
